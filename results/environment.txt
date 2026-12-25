@@ -1,0 +1,7 @@
+Local validation: Linux x86_64, GCC 14.2.0
+Tests: g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Iinclude tests/tests.cpp -o build/release/lab6_tests
+Benchmark: g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp -o build/release/lab6_benchmark
+Sanitizers: g++ -std=c++20 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude tests/tests.cpp -o build/sanitizers/lab6_tests
+ASAN_OPTIONS=detect_leaks=0 build/sanitizers/lab6_tests
+LeakSanitizer cannot run under the current execution environment (ptrace restriction).
+CMake/Valgrind are not installed locally; CMake configuration, Valgrind and Windows builds must be verified via Dev Container or GitHub Actions.

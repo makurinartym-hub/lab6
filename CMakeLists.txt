@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.20)
+project(lab6 VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
+add_executable(lab6_benchmark src/main.cpp)
+add_executable(lab6_tests tests/tests.cpp)
+
+foreach(target lab6_benchmark lab6_tests)
+    target_include_directories(${target} PRIVATE include)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /EHsc)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        if(ENABLE_SANITIZERS)
+            target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+            target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+        endif()
+    endif()
+endforeach()
+
+if(WIN32)
+    target_link_libraries(lab6_benchmark PRIVATE psapi)
+endif()
+
+enable_testing()
+add_test(NAME allocator_tests COMMAND lab6_tests)
+
+install(TARGETS lab6_benchmark lab6_tests DESTINATION bin)
+install(DIRECTORY include/ DESTINATION include)
+install(FILES README.md DESTINATION .)
+set(CPACK_GENERATOR ZIP)
+set(CPACK_PACKAGE_FILE_NAME "lab6-${PROJECT_VERSION}-${CMAKE_SYSTEM_NAME}")
+include(CPack)

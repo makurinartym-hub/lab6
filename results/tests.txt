@@ -1,0 +1,10 @@
+[PASS] Arena alignment and large chunks
+[PASS] Arena reset
+[PASS] Pool free list and arrays
+[PASS] Arena resource lifetime
+[PASS] Pool resource lifetime
+[PASS] Standard allocator / four containers
+[PASS] Arena allocator / four containers
+[PASS] Pool allocator / four containers
+[PASS] Object destructors
+9/9 tests passed
